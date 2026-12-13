@@ -37,20 +37,22 @@ namespace kwonyonje2649061
             p.input(is);
             return is;
         }
-        virtual int finalPrice() 
+        virtual int finalPrice() const
         {
             return price;
         }
         virtual void print(std::ostream& os= std::cout) const
         {
-            std::cout<<"name: "<<name<<std::endl;
-
+            char oldfill{os.fill('*')};
+            os.width(6);
+            os << name<< " : "<< finalPrice() << " won" << std::endl;
+            os.fill(oldfill);
         }
-// -print: 가상함수, 매개변수 std::ostream&, 기본값 std::cout
-//         "이름 : " 출력 → finalPrice()를 채움문자 '*', 출력폭 6으로 출력 → " won" 과 줄바꿈
-//         출력 후 채움문자는 원래 값으로 되돌리기
-// -출력연산자<<: print 이용
-
+        friend std::ostream& operator<< (std::ostream& os, const product& p)
+        {
+            p.print(os);
+            return os;
+        }
     virtual ~product() {}
 
     };
