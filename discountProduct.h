@@ -36,7 +36,7 @@ namespace kwonyonje2649061
 // -print 오버라이딩: "[rate% off] " 출력 후 product의 print 재사용
         virtual void print(std::ostream& os= std::cout) const override
         {
-            std::cout<<"[ "<<rate<<"% off ] ";
+            os <<"[ "<<rate<<"% off ] ";
             product::print(os);
         }
 // -출력연산자<<: print 이용

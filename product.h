@@ -16,7 +16,7 @@ namespace kwonyonje2649061
         int price{};
         void testPrice ()
         {
-            if (price<=0)
+            if (price<0)
             { std::cout<< "Invalid price\n"; std::exit(1); }
         }
 
@@ -43,9 +43,10 @@ namespace kwonyonje2649061
         }
         virtual void print(std::ostream& os= std::cout) const
         {
+            os<<name<< " : ";
             char oldfill{os.fill('*')};
             os.width(6);
-            os << name<< " : "<< finalPrice() << " won" << std::endl;
+            os << finalPrice() << " won" << std::endl;
             os.fill(oldfill);
         }
         friend std::ostream& operator<< (std::ostream& os, const product& p)
